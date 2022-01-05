@@ -2,16 +2,18 @@ Muokattaessa erillisessä GitHub-repossa ylläpidettävää UML-tietomallia [Ent
 
 Seuraavassa oletetaan, että repoa hallitaan [OneFlow-menetelmän develop + master -variaation mukaisesti](https://www.endoflineblog.com/oneflow-a-git-branching-model-and-workflow#variation-develop-master), eli siinä on kaksi pitkä-aikaista haaraa (```main/master``` ja ```develop```), ja kukin kehitystoimenpide tehdään omassa väliaikaisessa feature-haarassaan, joka mergetään takaisin develop-haaraan ja poistetaan kun muutos on valmis. Julkaisuversiot tehdään omissa väliaikaisissa release-haaroissaan halutun develop-commitin kohdalta, viedään versionumero-tageineen takaisiin develop-haaraan, poistetaan release-haara, ja siirretään master-haaran osoitin tehdyn release-tagin kohdalle.
 
-Tässä oletetaan myös, että kaikki tietomallirepot ovat keskite tysti hallittuja [sykefi](https://github.com/sykefi/)-GitHub -organisaation alla. Tietomallien kehitysprosessi kulkee seuraavasti:
+Tässä oletetaan myös, että kaikki tietomallirepot ovat keskitetysti hallittuja [sykefi](https://github.com/sykefi/)-GitHub -organisaation alla. Tietomallien kehitysprosessi kulkee seuraavasti:
 1. Muutos- tai lisäystarve kirjataan tietomallirepon issueksi, ja siitä käydään tarpeellinen keskustelu siellä.
 1. Muutostarve käsitellään Rakennetun ympäristön tiedon yhteentoimivuuden yhteistyöryhmä Semanttisen yhteentoimivuuden teemaryhmässä. Mikäli muutosta pidetään tarkoituksenmukaisena, ryhmä antaa sen toteuttamisen toimeksi soveltuvalle aliryhmälle.
-1. Kehittäjätaho tekee oman [forkin]()https://docs.github.com/en/get-started/quickstart/fork-a-repo) tietomallireposta.
+1. Kehittäjätaho tekee oman [forkin](https://docs.github.com/en/get-started/quickstart/fork-a-repo) tietomallireposta.
 1. Kehittäjätaho työstää muutokset omissa feature-haaroissaan ja dokumentoi tehdyt muutokset tietomallin muutosloki-sivulle.
 1. Kun tietyn muutoksen työ on valmis, kehittäjä tekee feature-haarasta pull requestin päärepon develop-haaraan.
 1. Tietomallirepon hallinnoija arvio muutoksen teknisesti ja pyytää tarvittaessa muutoksia kehittäjätaholta.
 1. Kun muutos on teknisesti kunnossa repon hallinnoija hyväksyy pull requestin ja yhdistää muutoksen repon develop-haaraan, ja päivittää sen näkyville ko. tietomallin dev-versiona Rakennetun ympäristön tietomallit-sivustolla.
 1. Muutoksen toteuttamisesta vastuussa oleva Semanttisen yhteentoimivuuden teemaryhmän aliryhmä käsittelee muutoksen toteutuksen sekä päättää sille julkaisuversion ja muutoksen merkittävyyden käyttäen [semanttista versionumerointipolitiikka](https://semver.org/) (major/minor/patch). Samassa julkaisuversiossa on yleensä mukana useita muutoksia, mikäli kyseessä ei ole korjauspäivitys. Käsittelyssä  voidaan hyödyntää Rakennetun ympäristön tietomallit -sivulle julkaistua dev-versiota tietomallista, jossa ehdotettu muutos on kuvattu. 1. Kun Semanttisen yhteentoimivuuden teemaryhmässä on päätetty uudesta julkaisuversiosta ja siihen sisällytettävistä muutoksista, tekee tietomallirepon hallinnoija repoon väliaikaisen release-haaran siitä kohtaa develop-haaraa, jossa halutut muutokset ovat mukana, lisää siihen päätetyn versionumeron mukaisen tagin, yhdistää haaran takaisin develop-haaraan, ja siirtää master/main -haaran osoittamaan uuden release-tagiin, kuten [kuvattu OneFlow-prosessissa](https://www.endoflineblog.com/oneflow-a-git-branching-model-and-workflow#develop-release-branches).
 1. Kun julkaisuversio on tagatty tietomalllirepossa, sen julkaistaan lopullisen versionnumeronsa mukaisena versionaan Rakennetun ympäristön tietomallit -sivustolla. Tietomallin dev-versio voi myös edelleen olla näkyvillä osoittaen develop-haaran uusimpaan muutokseen.
+
+## Kehittäjän työskentely tietomallin muutoksen parissa
 
 Alla käytetään Tonttijakosuunnitelman repoa esimerkkinä, jos muokkaa muuta tietomallia, niin muuta repojen osoitteet ja tiedostonimet vastaamaa niitä.
 
@@ -141,3 +143,29 @@ Alla käytetään Tonttijakosuunnitelman repoa esimerkkinä, jos muokkaa muuta t
    $ git pull https://github.com/sykefi/Tonttijakosuunnitelman-tietomalli.git main
    $ git push origin main
    ```
+
+## Tietomallimuutoksen hyväksyminen forkista päärepoon
+
+1. Kun valmiin muutoksen pull request saapuu develop-haaraan, tietomallirepon hallinnnoija tarkastaa sen teknisesti ja pyytää tarvittaessa muutoksia. Pull requesteja muihin haaroihin ei hyväksytä.
+1. Kun pull request on hyväksyttävässä tilassa, tietomallirepon hallinnnoija hyväksyy sen.
+1. Uusi develop-haaran tila päivitetään näkyville Rakennetun ympäristön tietomallit -sivuston ko. tietomallin dev-versioksi:
+    1. Kloonaa tarvittaessa ry-tietomallit-repo:
+       ```sh
+       $ cd <oma_git_juurihakemisto>
+       $ git clone https://github.com/sykefi/ry-tietomallit.git
+       ```
+    1. Jos ko. tietomallista ei ole sivustolla vielä yhtään versiota, tee sille uusi hakemisto ja tietomallimodulille yaml-kuvaustiedosto ```_data/modules/```-hakemistoon:
+       ```sh
+       $ mkdir docs/<uusi_tietomalli>
+       $ touch docs/_data/modules/<uusi_tietomalli>.yml
+       ```
+       Laadi tietomallimodulin yaml-kuvaus kuten kuvattu erillisessa ohjeessa.
+    1. Jos tietomallista ei ole dev-versiota sivustolla (hakemistoa docs/<uusi_tietomalli>/dev ei ole), tee se uutena git-submodulina (esimerkissä Tonttijakosuunnitelman, korvaa vastaavasti) :
+       ```sh
+       $ cd <oma_git_juurihakemisto>/ry-tietomallit
+       $ git submodule add https://github.com/sykefi/Tonttijakosuunnitelman-tietomalli.git docs/tonttijakosuunnitelma/dev
+       $ git submodule set-branch --branch develop docs/tonttijakosuunnitelma/dev
+       $ cd docs/tonttijakosuunnitelma/dev
+       $ git fetch origin develop
+       $ git checkout develop
+       ```
