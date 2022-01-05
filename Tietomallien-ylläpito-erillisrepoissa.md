@@ -183,4 +183,68 @@ Alla käytetään Tonttijakosuunnitelman repoa esimerkkinä, jos muokkaa muuta t
        $ git commit -m "Lisätty/Päivitetty tietomallimodulin tonttijakosuunnitelma dev-versio"
        $ git push
        ```
-    1. Tarkista että päivitetyn/uuden dev-haaran dokumentaatio tulee näkyviin [Rakennetun ympäristön tietomallit](https://tietomallit.ymparisto.fi) -sivustolla. Sivuston generoinnissa menee pushauksen jälkeen muutama minuutti. 
+    1. Tarkista että päivitetyn/uuden dev-haaran dokumentaatio tulee näkyviin [Rakennetun ympäristön tietomallit](https://tietomallit.ymparisto.fi) -sivustolla. Sivuston generoinnissa menee pushauksen jälkeen muutama minuutti.
+1. Tiedota Semanttisen yhteentoimivuuden teemaryhmän aliryhmälle, että ehdotettu muutos on nyt tarkasteltavissa. 
+
+## Uuden julkaisuversion teko tietomallista
+
+Kun Semanttisen yhteentoimivuuden teemaryhmässä on päätetty uudesta julkaisuversiosta ja siihen sisällytettävistä muutoksista, tekee tietomallirepon hallinnoija tietomallireposta uuden release-version ja julkaisee sen [Rakennetun ympäristön tietomallit](https://tietomallit.ymparisto.fi) -sivustolla.
+
+### Julkaisuversion luominen
+
+1. Tutki mikä develop-haaran commit sisältää kaikki ko. julkaisuun (tässä versio 2.1.0) halutut muutokset (oletataan tässä esimerkissä että se on 9efc5d)
+1. Tee uusi release haara ko. commitista:
+   ```sh
+   $ checkout -b release/2.1.0 9efc5d
+   ```
+1. Tarkista, että julkaistavan tietomallin versionnumero on oikein dokumentaatiossa ja muutoslokissa. Tarkista muutenkin, että muutosloki on kunnossa ja kaikki muutokset kuvattu. Commitoi mahdolliset muutokset.
+1. Tee release-tägi ja merge takaisin develop-haaraan:
+   ```sh
+   $ git tag v2.1.0
+   $ git checkout develop
+   $ git merge release/2.1.0
+1. Työnnä uusi tägi etärepoon ja poista paikallinen release-haara:
+   ```sh
+   $ git push --tags origin develop
+   $ git branch -d release/2.1.0
+   ```
+1. Siirrä master/main-haara osoittamaan uuteen release-tägiin:
+   ```sh
+   $ git checkout main
+   $ git merge --ff-only v2.1.0
+   $ git push origin master
+
+### Julkaisuversion julkaisu sivustolla
+
+Julkaisuversion tägäämisen jälkeen, se voidaan julkaista Rakennetun ympäristön tietomallit -sivustolla (esimerkissä tonttijakosuunnitelma, versio 2.1.0, korvaa vastaavasti).
+
+1. Kloonaa tarvittaessa ry-tietomallit-repo:
+   ```sh
+   $ cd <oma_git_juurihakemisto>
+   $ git clone https://github.com/sykefi/ry-tietomallit.git
+   ```
+1. Jos ko. tietomallista ei ole sivustolla vielä yhtään versiota, tee sille uusi hakemisto ja tietomallimodulille yaml-kuvaustiedosto ```_data/modules/```-hakemistoon:
+   ```sh
+   $ mkdir docs/tonttijakosuunnitelma
+   $ touch docs/_data/modules/tonttijakosuunnitelma.yml
+   ```
+   Laadi tietomallimodulin yaml-kuvaus kuten kuvattu erillisessa ohjeessa.
+1. Tee uusi git-submodule julkaisuversiolle:
+    ```sh
+    $ cd <oma_git_juurihakemisto>/ry-tietomallit
+    $ git submodule add https://github.com/sykefi/Tonttijakosuunnitelman-tietomalli.git docs/tonttijakosuunnitelma/v2.1.0
+    $ cd docs/tonttijakosuunnitelma/v2.1.0
+    $ git checkout v2.1.0
+    ```
+    Päivitä tietomallimodulin yaml-kuvausta sisältämään uuden dev-version.
+1. Lisää ja commitoi uusi/päivitetty submodule ja tietomallimodulin yaml-kuvaus:
+    ```sh
+    $ cd <oma_git_juurihakemisto>/ry-tietomallit
+    $ git add .gitmodules docs/_data/modules/tonttijakosuunnitelma.yml docs/tonttijakosuunnitelma/v2.1.0
+    $ git commit -m "Lisätty tietomallimodulin tonttijakosuunnitelma julkaisuversio v2.1.0"
+    $ git push
+    ```
+1. Tarkista että päivitetyn/uuden dev-haaran dokumentaatio tulee näkyviin [Rakennetun ympäristön tietomallit](https://tietomallit.ymparisto.fi) -sivustolla. Sivuston generoinnissa menee pushauksen jälkeen muutama minuutti.
+1. Tiedota Semanttisen yhteentoimivuuden teemaryhmälle, että uusi versio on nyt julkaistu.
+
+## Uuden korjausversion teko tietomallista
