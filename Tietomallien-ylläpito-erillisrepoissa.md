@@ -49,10 +49,15 @@ Alla käytetään Tonttijakosuunnitelman repoa esimerkkinä, jos muokkaa muuta t
    $ cd ../kaavatietomalli
    $ git checkout v2.0.0
    ```
-   (korvaa releaese-tagit "v1.0.0" ja "v2.0.0" todellisilla riippuvuusversioilla).
+   (korvaa release-tagit "v1.0.0" ja "v2.0.0" todellisilla riippuvuusversioilla).
 
 ### UML-mallin muokkaus EA:lla
 
+1. Varmista, että olet oikean repon feature-haarassa:
+   ```sh
+   $ cd <oma_git_juurihakemisto>/Tonttijakosuunnitelman-tietomalli
+   $ git checkout feature/<uusi_muutos>
+   ```
 1. Avaa muokattavan tietomallin eap-tiedosto hakemistosta ```looginenmalli/uml```.
 1. Varmista, että projektin riippuvuudet (kuten RY-yhteiset-paketti) on ajantasalla tuomalla sen halutun riippuvuusversion XMI-tiedosto vastaavan paketin päälle EA:ssa (Publish/Import XML/Import Package from XMI). XMI-tiedostot löydät kloonaamistasi riippuvuus-repoista, niiden hakemistoista ```looginenmalli/uml```.
 1. Tee tarvittavat muutokset UML-pakettiin, joka sisältää muokattavan tietomallin luokat. **Huom!** *Älä muokkaa riippuvuuksina olevia paketteja tai niiden luokkia*. Mikäli riippuvuuksiin pitää tehdä muutoksia, tee ne ko. paketin omassa GitHub-repossa, ja päivitä riippuvuus XMI-tuonnilla ks. edellinen kohta.
@@ -74,8 +79,7 @@ Alla käytetään Tonttijakosuunnitelman repoa esimerkkinä, jos muokkaa muuta t
 1. Tarkista, että muutokset näyttävät oikeilta (alla esimerkki):
    ```sh
    $ git status
-   On branch develop
-   Your branch is up to date with 'origin/develop'.
+   On branch feature/<uusi_muutos>
     
    Changes to be committed:
    (use "git restore --staged <file>..." to unstage)
