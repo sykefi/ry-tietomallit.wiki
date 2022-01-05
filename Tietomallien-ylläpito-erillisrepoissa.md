@@ -200,7 +200,7 @@ Kun Semanttisen yhteentoimivuuden teemaryhmässä on päätetty uudesta julkaisu
    $ checkout -b release/2.1.0 9efc5d
    ```
 1. Tarkista, että julkaistavan tietomallin versionnumero on oikein dokumentaatiossa ja muutoslokissa. Tarkista muutenkin, että muutosloki on kunnossa ja kaikki muutokset kuvattu. Commitoi mahdolliset muutokset.
-1. Tee release-tägi ja merge takaisin develop-haaraan:
+1. Tee versiotägi ja merge takaisin develop-haaraan:
    ```sh
    $ git tag v2.1.0
    $ git checkout develop
@@ -250,4 +250,30 @@ Julkaisuversion tägäämisen jälkeen se voidaan julkaista Rakennetun ympärist
 1. Tarkista että uuden version dokumentaatio tulee näkyviin [Rakennetun ympäristön tietomallit](https://tietomallit.ymparisto.fi) -sivustolla. Sivuston generoinnissa menee pushauksen jälkeen muutama minuutti.
 1. Tiedota Semanttisen yhteentoimivuuden teemaryhmälle, että uusi versio on nyt julkaistu.
 
-## Uuden korjausversion teko tietomallista
+## Uuden korjausversion teko julkaistusta tietomalliversiosta
+
+Tämän ohjeen mukaan tietomallin korjausversion (ns. hotfix) voi tehdä vain viimeisimpää julkaisuversioon. Mikäli on tarpeen tehdä korjauksia myös aiempiin julkaisuversioihin, menee repo-haarojen hallinta astetta monimutkaisemmaksi, sillä tällöin kullakin julkaisuversiolle pitää tehdä oma support-haaransa, josta korjausversiot voidaan julkaista ilman että mukaan tulee myöhempien julkaisuversioiden muutoksia.
+
+1. Tee uusi hotfix-haara viimeisimmästä master-haarasta (tämä on aina viimeisimmän julkaisun tasalla):
+   ```sh
+   $ git checkout -b hotfix/2.1.1 master
+   ```
+1. Tee korjaus tietomallin dokumentaatioon tai/ja UML-malliin.
+1. Kuvaa tehty muutos muutosloki-tiedostoon.
+1. Commitoi muutokset.
+1. Tee versiotägi ja merge takaisin develop-haaraan:
+   ```sh
+   $ git tag v2.1.1
+   $ git checkout develop
+   $ git merge hotfix/2.1.1
+1. Työnnä uusi tägi etärepoon ja poista paikallinen hotfix-haara:
+   ```sh
+   $ git push --tags origin develop
+   $ git branch -d hotfix/2.1.1
+   ```
+1. Siirrä master/main-haara osoittamaan uuteen hotfix-version tägiin:
+   ```sh
+   $ git checkout main
+   $ git merge --ff-only v2.1.1
+   $ git push origin master
+
