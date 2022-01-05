@@ -157,6 +157,7 @@ Alla käytetään Tonttijakosuunnitelman repoa esimerkkinä, jos muokkaa muuta t
        ```
     1. Jos ko. tietomallista ei ole sivustolla vielä yhtään versiota, tee sille uusi hakemisto ja tietomallimodulille yaml-kuvaustiedosto ```_data/modules/```-hakemistoon:
        ```sh
+       $ cd <oma_git_juurihakemisto>/ry-tietomallit
        $ mkdir docs/tonttijakosuunnitelma
        $ touch docs/_data/modules/tonttijakosuunnitelma.yml
        ```
@@ -225,6 +226,7 @@ Julkaisuversion tägäämisen jälkeen se voidaan julkaista Rakennetun ympärist
    ```
 1. Jos ko. tietomallista ei ole sivustolla vielä yhtään versiota, tee sille uusi hakemisto ja tietomallimodulille yaml-kuvaustiedosto ```_data/modules/```-hakemistoon:
    ```sh
+   $ cd <oma_git_juurihakemisto>/ry-tietomallit
    $ mkdir docs/tonttijakosuunnitelma
    $ touch docs/_data/modules/tonttijakosuunnitelma.yml
    ```
