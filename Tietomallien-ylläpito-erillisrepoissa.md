@@ -56,6 +56,8 @@ Alla käytetään Tonttijakosuunnitelman repoa esimerkkinä, jos muokkaa muuta t
 
 ### UML-mallin muokkaus EA:lla
 
+Tässä ohjeessa käytetään [Enterprise Architect](https://sparxsystems.com/products/ea/) versiota 15.
+
 1. Varmista, että olet oikean repon feature-haarassa:
    ```sh
    $ cd <oma_git_juurihakemisto>/Tonttijakosuunnitelman-tietomalli
