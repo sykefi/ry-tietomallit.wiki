@@ -19,6 +19,8 @@ Tässä oletetaan myös, että kaikki tietomallirepot ovat keskitetysti hallittu
 
 Alla käytetään Tonttijakosuunnitelman repoa esimerkkinä, jos muokkaa muuta tietomallia, niin muuta repojen osoitteet ja tiedostonimet vastaamaa niitä.
 
+### Valmistelut ja muutoshaaran luonti
+
 1. Tee [oma fork](https://docs.github.com/en/get-started/quickstart/fork-a-repo) pääreposta, esim. https://github.com/sykefi/Tonttijakosuunnitelman-tietomalli. Näin voit hallita tehtäviä muutoksia kokonaisuudessaan ilman päärepon muuttamiseen vaadittavia oikeuksia. 
 1. [Kloonaa forkattu git-repo](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) omalle koneellesi jos sinulla ei vielä ole sitä:
    ```sh
@@ -48,6 +50,9 @@ Alla käytetään Tonttijakosuunnitelman repoa esimerkkinä, jos muokkaa muuta t
    $ git checkout v2.0.0
    ```
    (korvaa releaese-tagit "v1.0.0" ja "v2.0.0" todellisilla riippuvuusversioilla).
+
+### UML-mallin muokkaus EA:lla
+
 1. Avaa muokattavan tietomallin eap-tiedosto hakemistosta ```looginenmalli/uml```.
 1. Varmista, että projektin riippuvuudet (kuten RY-yhteiset-paketti) on ajantasalla tuomalla sen halutun riippuvuusversion XMI-tiedosto vastaavan paketin päälle EA:ssa (Publish/Import XML/Import Package from XMI). XMI-tiedostot löydät kloonaamistasi riippuvuus-repoista, niiden hakemistoista ```looginenmalli/uml```.
 1. Tee tarvittavat muutokset UML-pakettiin, joka sisältää muokattavan tietomallin luokat. **Huom!** *Älä muokkaa riippuvuuksina olevia paketteja tai niiden luokkia*. Mikäli riippuvuuksiin pitää tehdä muutoksia, tee ne ko. paketin omassa GitHub-repossa, ja päivitä riippuvuus XMI-tuonnilla ks. edellinen kohta.
@@ -102,6 +107,9 @@ Alla käytetään Tonttijakosuunnitelman repoa esimerkkinä, jos muokkaa muuta t
    $ git pull https://github.com/sykefi/Tonttijakosuunnitelman-tietomalli.git develop
    ```
    Mikäli pull-operaatio tuotti muutoksia paikalliseen tietomalliin, tarkista huolellisesti, että et ylikirjoita niitä omilla muutoksillasi. Voit avata muokatun develop-haaran eap-tiedoston (tai tuoda XMI-tiedosto) EA:ssa ja viedä sen Publish/Export-XML/Export XML for Current Package -toiminnolla erilliseen työtiedostoon. Sen jälkeen siirry taas feature/<uusi_muutos> -haaraan, avaa sen mukainen malli EA:lla ja käytä Import-XML/Merge Model XMI into Current Package -toimintoa. Kun muutokset on yhdistetty, commitoi yhdistyt muutokset feature/<uusi_muutos> -haaraan.
+
+### Muutosten tarjoaminen päärepoon
+
 1. Jos feature-haara on olemassa vain paikallisesti, eikä sitä ole vielä työnnetty forkaamaasi etärepoon, tee feature-haaraan rebase (muuttaa feature-haaraan tehdyt commitit kuten ne kaikki olisi tehty develop-haaraan kärkeen, jolloin muutoshistoria ei mene sekaisin muiden saman aikaan tehtyjen muutosten kanssa). **Huom!** Älä ikinä käytä rebasea, jos olet työntänyt feature-haarasi etärepoon siten, että muilla on siihen pääsy, tai jos olet tehnyt siitä pull requestin, ks. [Golden rule of rebasing](https://www.atlassian.com/git/tutorials/merging-vs-rebasing#the-golden-rule-of-rebasing).
    ```sh
    $ git checkout feature/<uusi_muutos>
