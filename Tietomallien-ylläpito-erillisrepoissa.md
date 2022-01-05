@@ -9,8 +9,7 @@ Tässä oletetaan myös, että kaikki tietomallirepot ovat keskitetysti hallittu
 Tietomallien kehitysprosessi kulkee seuraavasti:
 1. Muutos- tai lisäystarve kirjataan tietomallirepon issueksi, ja siitä käydään tarpeellinen keskustelu siellä.
 1. Muutostarve käsitellään Rakennetun ympäristön tiedon yhteentoimivuuden yhteistyöryhmä Semanttisen yhteentoimivuuden teemaryhmässä. Mikäli muutosta pidetään tarkoituksenmukaisena, ryhmä antaa sen toteuttamisen toimeksi soveltuvalle aliryhmälle.
-1. Kehittäjätaho tekee oman [forkin](https://docs.github.com/en/get-started/quickstart/fork-a-repo) tietomallireposta.
-1. Kehittäjätaho työstää muutokset omissa feature-haaroissaan ja dokumentoi tehdyt muutokset tietomallin muutosloki-sivulle.
+1. Kehittäjätaho tekee oman [forkin](https://docs.github.com/en/get-started/quickstart/fork-a-repo) tietomallireposta ja työstää muutokset omissa feature-haaroissaan ja dokumentoi tehdyt muutokset tietomallin muutosloki-sivulle, ks. [Kehittäjän työskentely tietomallin muutoksen parissa](#kehittäjän-työskentely-tietomallin-muutoksen-parissa).
 1. Kun tietyn muutoksen työ on valmis, kehittäjä tekee feature-haarasta pull requestin päärepon develop-haaraan.
 1. Tietomallirepon hallinnoija arvio muutoksen teknisesti ja pyytää tarvittaessa muutoksia kehittäjätaholta.
 1. Kun muutos on teknisesti kunnossa repon hallinnoija hyväksyy pull requestin ja yhdistää muutoksen repon develop-haaraan, ja päivittää sen näkyville ko. tietomallin dev-versiona Rakennetun ympäristön tietomallit-sivustolla, ks [Tietomallimuutoksen hyväksyminen forkista päärepoon](#tietomallimuutoksen-hyväksyminen-forkista-päärepoon).
