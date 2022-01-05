@@ -276,4 +276,4 @@ Tämän ohjeen mukaan tietomallin korjausversion (ns. hotfix) voi tehdä vain vi
    $ git checkout main
    $ git merge --ff-only v2.1.1
    $ git push origin master
-
+1. Julkaise korjausversio Rakennetun ympäristön tietomallit -sivustolla [samoin kuin julkaisuversion kanssa](#julkaisuversion-julkaisu-sivustolla).
