@@ -64,9 +64,9 @@ Tässä ohjeessa käytetään [Enterprise Architect](https://sparxsystems.com/pr
    $ git checkout feature/<uusi_muutos>
    ```
 1. Avaa muokattavan tietomallin eap-tiedosto hakemistosta ```looginenmalli/uml```.
-1. Varmista, että projektin riippuvuudet (kuten RY-yhteiset-paketti) on ajantasalla tuomalla sen halutun riippuvuusversion XMI-tiedosto vastaavan paketin päälle EA:ssa (Publish/Import XML/Import Package from XMI). XMI-tiedostot löydät kloonaamistasi riippuvuus-repoista, niiden hakemistoista ```looginenmalli/uml```.
+1. Varmista, että projektin riippuvuudet (kuten RY-yhteiset-paketti) on ajantasalla tuomalla sen halutun riippuvuusversion XMI-tiedosto vastaavan paketin päälle EA:ssa (Publish/Import XML/Import Package from XMI). XMI-tiedostot löydät kloonaamistasi riippuvuus-repoista, niiden hakemistoista ```looginenmalli/uml``` (Kuva 1).
 1. Tee tarvittavat muutokset UML-pakettiin, joka sisältää muokattavan tietomallin luokat. **Huom!** *Älä muokkaa riippuvuuksina olevia paketteja tai niiden luokkia*. Mikäli riippuvuuksiin pitää tehdä muutoksia, tee ne ko. paketin omassa GitHub-repossa, ja päivitä riippuvuus XMI-tuonnilla ks. edellinen kohta.
-1. Tallenna muokattu paketti XMI-muodossa (Publish/Package Control/Save to File).
+1. Tallenna muokattu paketti XMI-muodossa (Publish/Package Control/Save to File) (Kuva 2).
    Mikäli tulee virhe, paketti ei ehkä ole asetettu kontrolloiduksi: Publish/Package Control/Package Control.., "XMI Filename"-kohtaan ```looginenmalli/uml/<tietomallin>.xml``` -tiedoston polku, "XMI Type": "Enterprise Architect XMI 1.2".
 1. Tallenna projekti eap-muodossa (CTRL-S tai Command-S).
 1. Tyhjennä EA:n generoima edellisen version HTML-dokumentaatio. **HUOM! Älä poista tiedostoa looginenmalli/uml/doc/index.md**
@@ -74,7 +74,7 @@ Tässä ohjeessa käytetään [Enterprise Architect](https://sparxsystems.com/pr
    $ git rm -r looginenmalli/uml/doc/EARoot/ looginenmalli/uml/doc/css/ looginenmalli/uml/doc/js/ looginenmalli/uml/doc/images/
    ```
    Ilman tätä vaihetta vanhoja tiedostoja saattaa jäädä versionhallintaan roikkumaan.
-1. Generoi EA:lla uusi HTML-dokumentaatio hakemistoon ```looginenmalli/uml/doc/``` (Publish/HTML/Standard HTML Report), "Package": Rakennettu ymparisto", "Output to": hakemisto, johon ko. repo on kloonattu ja sen alihakemisto ```looginenmalli/uml/doc/```. Varmista, että olet generoimassa dokumentaatiota oikeaan tuloshakemistoon. Eri repojen hakemistot menevät helposti sekaisin ja EA muistaa hakemiston, johon generoit edellisen kerran.  
+1. Generoi EA:lla uusi HTML-dokumentaatio hakemistoon ```looginenmalli/uml/doc/``` (Publish/HTML/Standard HTML Report), "Package": Rakennettu ymparisto", "Output to": hakemisto, johon ko. repo on kloonattu ja sen alihakemisto ```looginenmalli/uml/doc/```. Varmista, että olet generoimassa dokumentaatiota oikeaan tuloshakemistoon. Eri repojen hakemistot menevät helposti sekaisin ja EA muistaa hakemiston, johon generoit edellisen kerran (Kuva 3).
 1. Sulje EA-ohjelma. Tämä varmistaa, että EA on kirjoittanut kaiken eap-tiedostoon.
 1. Tarkista, että HTML-raportin oletuskaavion polku on oikein tiedostossa ```looginenmalli/uml/doc/index.md```:
    1. Avaa tiedosto ```looginenmalli/uml/doc/index.html```.
@@ -116,6 +116,15 @@ Tässä ohjeessa käytetään [Enterprise Architect](https://sparxsystems.com/pr
    $ git pull https://github.com/sykefi/Tonttijakosuunnitelman-tietomalli.git develop
    ```
    Mikäli pull-operaatio tuotti muutoksia paikalliseen tietomalliin, on päärepon develop-haaraan tehty muutoksia sen jälkeen kun feature-haara tehtiin. Tarkista huolellisesti, että et tahattomasti ylikirjoita tehtyjä muutoksia omilla muutoksillasi. Voit avata muokatun develop-haaran eap-tiedoston (tai tuoda XMI-tiedosto) EA:ssa ja viedä sen Publish/Export-XML/Export XML for Current Package -toiminnolla erilliseen työtiedostoon. Sen jälkeen siirry taas feature/<uusi_muutos> -haaraan, avaa sen mukainen malli EA:lla ja käytä Import-XML/Merge Model XMI into Current Package -toimintoa. Kun muutokset on yhdistetty, commitoi yhdistyt muutokset feature/<uusi_muutos> -haaraan.
+
+![Kuva 1: Riippuvuuden päivittäminen XMI-tuonnilla](images/EA_import_XMI.png)
+Kuva 1: Riippuvuuden päivittäminen XMI-tuonnilla.
+
+![Kuva 2: XMI-tiedoston vieminen package control -toiminnolla](images/EA_package-control_save.png)
+Kuva 2: XMI-tiedoston vieminen package control -toiminnolla.
+
+![Kuva 3: HTML-raportin generointi](images/EA_HTML-report.png)
+Kuva 3: HTML-raportin generointi.
 
 ### Muutosten tarjoaminen päärepoon
 
