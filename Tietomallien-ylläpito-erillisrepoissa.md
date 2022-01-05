@@ -216,7 +216,7 @@ Kun Semanttisen yhteentoimivuuden teemaryhmässä on päätetty uudesta julkaisu
 
 ### Julkaisuversion julkaisu sivustolla
 
-Julkaisuversion tägäämisen jälkeen, se voidaan julkaista Rakennetun ympäristön tietomallit -sivustolla (esimerkissä tonttijakosuunnitelma, versio 2.1.0, korvaa vastaavasti).
+Julkaisuversion tägäämisen jälkeen se voidaan julkaista Rakennetun ympäristön tietomallit -sivustolla (esimerkissä tonttijakosuunnitelma, versio 2.1.0, korvaa vastaavasti).
 
 1. Kloonaa tarvittaessa ry-tietomallit-repo:
    ```sh
