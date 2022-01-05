@@ -2,7 +2,11 @@ Muokattaessa erillisessä GitHub-repossa ylläpidettävää UML-tietomallia [Ent
 
 Seuraavassa oletetaan, että repoa hallitaan [OneFlow-menetelmän develop + master -variaation mukaisesti](https://www.endoflineblog.com/oneflow-a-git-branching-model-and-workflow#variation-develop-master), eli siinä on kaksi pitkä-aikaista haaraa (```main/master``` ja ```develop```), ja kukin kehitystoimenpide tehdään omassa väliaikaisessa feature-haarassaan, joka mergetään takaisin develop-haaraan ja poistetaan kun muutos on valmis. Julkaisuversiot tehdään omissa väliaikaisissa release-haaroissaan halutun develop-commitin kohdalta, viedään versionumero-tageineen takaisiin develop-haaraan, poistetaan release-haara, ja siirretään master-haaran osoitin tehdyn release-tagin kohdalle.
 
-Tässä oletetaan myös, että kaikki tietomallirepot ovat keskitetysti hallittuja [sykefi](https://github.com/sykefi/)-GitHub -organisaation alla. Tietomallien kehitysprosessi kulkee seuraavasti:
+Tässä oletetaan myös, että kaikki tietomallirepot ovat keskitetysti hallittuja [sykefi](https://github.com/sykefi/)-GitHub -organisaation alla. 
+
+## Kehityssyklin ylätason vaiheet
+
+Tietomallien kehitysprosessi kulkee seuraavasti:
 1. Muutos- tai lisäystarve kirjataan tietomallirepon issueksi, ja siitä käydään tarpeellinen keskustelu siellä.
 1. Muutostarve käsitellään Rakennetun ympäristön tiedon yhteentoimivuuden yhteistyöryhmä Semanttisen yhteentoimivuuden teemaryhmässä. Mikäli muutosta pidetään tarkoituksenmukaisena, ryhmä antaa sen toteuttamisen toimeksi soveltuvalle aliryhmälle.
 1. Kehittäjätaho tekee oman [forkin](https://docs.github.com/en/get-started/quickstart/fork-a-repo) tietomallireposta.
