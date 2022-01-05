@@ -148,7 +148,7 @@ Alla käytetään Tonttijakosuunnitelman repoa esimerkkinä, jos muokkaa muuta t
 
 1. Kun valmiin muutoksen pull request saapuu develop-haaraan, tietomallirepon hallinnnoija tarkastaa sen teknisesti ja pyytää tarvittaessa muutoksia. Pull requesteja muihin haaroihin ei hyväksytä.
 1. Kun pull request on hyväksyttävässä tilassa, tietomallirepon hallinnnoija hyväksyy sen.
-1. Uusi develop-haaran tila päivitetään näkyville Rakennetun ympäristön tietomallit -sivuston ko. tietomallin dev-versioksi:
+1. Uusi develop-haaran tila päivitetään näkyville Rakennetun ympäristön tietomallit -sivuston ko. tietomallin dev-versioksi (esimerkissä tonttijakosuunnitelma, korvaa vastaavasti):
     1. Kloonaa tarvittaessa ry-tietomallit-repo:
        ```sh
        $ cd <oma_git_juurihakemisto>
@@ -156,16 +156,29 @@ Alla käytetään Tonttijakosuunnitelman repoa esimerkkinä, jos muokkaa muuta t
        ```
     1. Jos ko. tietomallista ei ole sivustolla vielä yhtään versiota, tee sille uusi hakemisto ja tietomallimodulille yaml-kuvaustiedosto ```_data/modules/```-hakemistoon:
        ```sh
-       $ mkdir docs/<uusi_tietomalli>
-       $ touch docs/_data/modules/<uusi_tietomalli>.yml
+       $ mkdir docs/tonttijakosuunnitelma
+       $ touch docs/_data/modules/tonttijakosuunnitelma.yml
        ```
        Laadi tietomallimodulin yaml-kuvaus kuten kuvattu erillisessa ohjeessa.
-    1. Jos tietomallista ei ole dev-versiota sivustolla (hakemistoa docs/<uusi_tietomalli>/dev ei ole), tee se uutena git-submodulina (esimerkissä Tonttijakosuunnitelman, korvaa vastaavasti) :
+    1. Jos tietomallista ei ole dev-versiota sivustolla (hakemistoa docs/tonttijakosuunnitelma/dev ei ole), tee se uutena git-submodulina:
        ```sh
        $ cd <oma_git_juurihakemisto>/ry-tietomallit
        $ git submodule add https://github.com/sykefi/Tonttijakosuunnitelman-tietomalli.git docs/tonttijakosuunnitelma/dev
        $ git submodule set-branch --branch develop docs/tonttijakosuunnitelma/dev
        $ cd docs/tonttijakosuunnitelma/dev
-       $ git fetch origin develop
        $ git checkout develop
+       ```
+       Päivitä tietomallimodulin yaml-kuvausta sisältämään uuden dev-version.
+    1. Mikäli tietomallin dev-versiolle on jo submodule, päivitä sen sisältö osoittamaan develop-haaran uuteen kärkeen:
+       ```sh
+       $ cd <oma_git_juurihakemisto>/ry-tietomallit/docs/tonttijakosuunnitelma/dev
+       $ git checkout develop
+       $ git pull origin develop
+       ```
+    1. Lisää ja commitoi uusi/päivitetty submodule ja tietomallimodulin yaml-kuvaus:
+       ```sh
+       $ cd <oma_git_juurihakemisto>/ry-tietomallit
+       $ git add .gitmodules docs/_data/modules/tonttijakosuunnitelma.yml docs/tonttijakosuunnitelma/dev
+       $ git commit -m "Lisätty/Päivitetty tietomallimodulin tonttijakosuunnitelma dev-versio"
+       $ git push
        ```
