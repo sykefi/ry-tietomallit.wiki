@@ -39,11 +39,11 @@ Alla käytetään Tonttijakosuunnitelman repoa esimerkkinä, jos muokkaa muuta t
 1. Tallenna muokattu paketti XMI-muodossa (Publish/Package Control/Save to File).
    Mikäli tulee virhe, paketti ei ehkä ole asetettu kontrolloiduksi: Publish/Package Control/Package Control.., "XMI Filename"-kohtaan ```looginenmalli/uml/<tietomallin>.xml``` -tiedoston polku, "XMI Type": "Enterprise Architect XMI 1.2".
 1. Tallenna projekti eap-muodossa (CTRL-S tai Command-S).
-1. Tyhjennä EA:n generoima edellisen version HTML-dokumentaatio
+1. Tyhjennä EA:n generoima edellisen version HTML-dokumentaatio. **HUOM! Älä poista tiedostoa looginenmalli/uml/doc/index.md**
    ```sh
    $ git rm -r looginenmalli/uml/doc/EARoot/ looginenmalli/uml/doc/css/ looginenmalli/uml/doc/js/ looginenmalli/uml/doc/images/
    ```
-   Ilman tätä vaihetta vanhoja tiedostoja saattaa jäädä versionhallintaan roikkumaan. **HUOM! Älä poista tiedostoa looginenmalli/uml/doc/index.md**
+   Ilman tätä vaihetta vanhoja tiedostoja saattaa jäädä versionhallintaan roikkumaan.
 1. Generoi EA:lla uusi HTML-dokumentaatio hakemistoon ```looginenmalli/uml/doc/``` (Publish/HTML/Standard HTML Report), "Package": Rakennettu ymparisto", "Output to": hakemisto, johon ko. repo on kloonattu ja sen alihakemisto ```looginenmalli/uml/doc/```.
 1. Sulje EA-ohjelma. Tämä varmistaa, että EA on kirjoittanut kaiken eap-tiedostoon.
 1. Tarkista, että HTML-raportin oletuskaavion polku on oikein tiedostossa ```looginenmalli/uml/doc/index.md```:
