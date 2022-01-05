@@ -44,7 +44,7 @@ Alla käytetään Tonttijakosuunnitelman repoa esimerkkinä, jos muokkaa muuta t
    $ git rm -r looginenmalli/uml/doc/EARoot/ looginenmalli/uml/doc/css/ looginenmalli/uml/doc/js/ looginenmalli/uml/doc/images/
    ```
    Ilman tätä vaihetta vanhoja tiedostoja saattaa jäädä versionhallintaan roikkumaan.
-1. Generoi EA:lla uusi HTML-dokumentaatio hakemistoon ```looginenmalli/uml/doc/``` (Publish/HTML/Standard HTML Report), "Package": Rakennettu ymparisto", "Output to": hakemisto, johon ko. repo on kloonattu ja sen alihakemisto ```looginenmalli/uml/doc/```. Varmista, että olet generoimassa dokumentaatiota oikeaan tuloshakemistoon. Eri repojen hakemistot menevät helposti sekaisin ja EA muistaa hakemisto, johon generoit edellisen kerran.  
+1. Generoi EA:lla uusi HTML-dokumentaatio hakemistoon ```looginenmalli/uml/doc/``` (Publish/HTML/Standard HTML Report), "Package": Rakennettu ymparisto", "Output to": hakemisto, johon ko. repo on kloonattu ja sen alihakemisto ```looginenmalli/uml/doc/```. Varmista, että olet generoimassa dokumentaatiota oikeaan tuloshakemistoon. Eri repojen hakemistot menevät helposti sekaisin ja EA muistaa hakemiston, johon generoit edellisen kerran.  
 1. Sulje EA-ohjelma. Tämä varmistaa, että EA on kirjoittanut kaiken eap-tiedostoon.
 1. Tarkista, että HTML-raportin oletuskaavion polku on oikein tiedostossa ```looginenmalli/uml/doc/index.md```:
    1. Avaa tiedosto ```looginenmalli/uml/doc/index.html```.
