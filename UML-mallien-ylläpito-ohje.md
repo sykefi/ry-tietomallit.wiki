@@ -1,0 +1,132 @@
+Muokattaessa erillisessä GitHub-repossa ylläpidettävää UML-tietomallia EA:lla kannattaa toimia seuraavien ohjeiden mukaan, jotta EA:ssa tehtävät muutokset tulevat hallitusti GitHubiin osana Rakennetun ympäristön tietomallien hallintamallin mukaista muutosprosessia.
+
+Seuraavassa oletetaan, että repoa hallitaan [OneFlow-menetelmän develop + master -variaation mukaisesti](https://www.endoflineblog.com/oneflow-a-git-branching-model-and-workflow#variation-develop-master), eli siinä on kaksi pitkä-aikaista haaraa (```main/master``` ja ```develop```), ja kukin kehitystoimenpide tehdään omassa väliaikaisessa feature-haarassaan, joka mergetään takaisin develop-haaraan ja poistetaan kun muutos on valmis. Julkaisuversiot tehdään omissa väliaikaisissa release-haaroissaan halutun develop-commitin kohdalta, viedään versionumero-tageineen takaisiin develop-haaraan, poistetaan release-haara, ja siirretään master-haaran osoitin tehdyn release-tagin kohdalle.
+
+Alla käytetään Tonttijakosuunnitelman repoa esimerkkinä, jos muokkaa muuta tietomallia, niin muuta repojen osoitteet ja tiedostonimet vastaamaa niitä.
+
+1. Tee [oma fork](https://docs.github.com/en/get-started/quickstart/fork-a-repo) pääreposta, esim. https://github.com/sykefi/Tonttijakosuunnitelman-tietomalli. Näin voit hallita tehtäviä muutoksia kokonaisuudessaan ilman päärepon muuttamiseen vaadittavia oikeuksia. 
+1. [Kloonaa forkattu git-repo](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) omalle koneellesi jos sinulla ei vielä ole sitä:
+   ```sh
+   $ cd <oma_git_juurihakemisto>
+   $ git clone https://github.com/<oma-gh-tunnus>/Tonttijakosuunnitelman-tietomalli.git
+   ```
+1. Vaihda repo develop-haaraan ja päivitä mahdolliset muutokset pääreposta:
+   ```sh
+   $ git checkout develop
+   Switched to branch 'develop'
+   Your branch is up to date with 'origin/develop'.
+   # Varmistaa, että paikallinen develop on ajantasalla päärepon develop-haaran kanssa: 
+   $ git pull https://github.com/sykefi/Tonttijakosuunnitelman-tietomalli.git develop
+   ```
+1. Aloita uusi paikallinen feature-haara (korvaa <uusi_muutos> muutosta kuvaavalla nimellä)
+   ```sh
+   $ git checkout -b feature/<uusi_muutos> develop
+   ```
+1. Kloonaa paikalliset repot kaikista riippuvuuksien repoista ja päivitä niiden sisältö niihin release -tageihin, joita haluat käyttää riippuvuutena (riippuvuuksien versiot on dokumentoitu muutosloki.md-tiedostoon):
+   ```sh
+   $ cd <oma_git_juurihakemisto>
+   $ git clone https://github.com/sykefi/ry-yhteiset.git
+   $ git clone https://github.com/sykefi/kaavatietomalli.git
+   $ cd ry-yhteiset
+   $ git checkout v1.0.0
+   $ cd ../kaavatietomalli
+   $ git checkout v2.0.0
+   ```
+   (korvaa releaese-tagit "v1.0.0" ja "v2.0.0" todellisilla riippuvuusversioilla).
+1. Avaa muokattavan tietomallin eap-tiedosto hakemistosta ```looginenmalli/uml```.
+1. Varmista, että projektin riippuvuudet (kuten RY-yhteiset-paketti) on ajantasalla tuomalla sen halutun riippuvuusversion XMI-tiedosto vastaavan paketin päälle EA:ssa (Publish/Import XML/Import Package from XMI). XMI-tiedostot löydät kloonaamistasi riippuvuus-repoista, niiden hakemistoista ```looginenmalli/uml```.
+1. Tee tarvittavat muutokset UML-pakettiin, joka sisältää muokattavan tietomallin luokat. **Huom!** *Älä muokkaa riippuvuuksina olevia paketteja tai niiden luokkia*. Mikäli riippuvuuksiin pitää tehdä muutoksia, tee ne ko. paketin omassa GitHub-repossa, ja päivitä riippuvuus XMI-tuonnilla ks. edellinen kohta.
+1. Tallenna muokattu paketti XMI-muodossa (Publish/Package Control/Save to File).
+   Mikäli tulee virhe, paketti ei ehkä ole asetettu kontrolloiduksi: Publish/Package Control/Package Control.., "XMI Filename"-kohtaan ```looginenmalli/uml/<tietomallin>.xml``` -tiedoston polku, "XMI Type": "Enterprise Architect XMI 1.2".
+1. Tallenna projekti eap-muodossa (CTRL-S tai Command-S).
+1. Tyhjennä EA:n generoima edellisen version HTML-dokumentaatio
+   ```sh
+   $ git rm -r looginenmalli/uml/doc/EARoot/ looginenmalli/uml/doc/css/ looginenmalli/uml/doc/js/ looginenmalli/uml/doc/images/
+   ```
+   Ilman tätä vaihetta vanhoja tiedostoja saattaa jäädä versionhallintaan roikkumaan. **HUOM! Älä poista tiedostoa looginenmalli/uml/doc/index.md**
+1. Generoi EA:lla uusi HTML-dokumentaatio hakemistoon ```looginenmalli/uml/doc/``` (Publish/HTML/Standard HTML Report), "Package": Rakennettu ymparisto", "Output to": hakemisto, johon ko. repo on kloonattu ja sen alihakemisto ```looginenmalli/uml/doc/```.
+1. Sulje EA-ohjelma. Tämä varmistaa, että EA on kirjoittanut kaiken eap-tiedostoon.
+1. Tarkista, että HTML-raportin oletuskaavion polku on oikein tiedostossa ```looginenmalli/uml/doc/index.md```:
+   1. Avaa tiedosto ```looginenmalli/uml/doc/index.html```.
+   1. Etsi body-tagin rivi ```<body onload="initLoad(this,'toc.html','<kaavion_polku>')"...```.
+   1. Kopioi initLoad-funktiokutsun toinen argumentti <kaavion_polku> tiedoston ```looginenmalli/uml/doc/index.md``` riville ```defaultDiagram: "<kaavion_polku>"```.
+   2. Tallenna muutokset.
+1. Tarkista, että muutokset näyttävät oikeilta (alla esimerkki):
+   ```sh
+   $ git status
+   On branch develop
+   Your branch is up to date with 'origin/develop'.
+    
+   Changes to be committed:
+   (use "git restore --staged <file>..." to unstage)
+	   deleted:    looginenmalli/uml/doc/EARoot/EA1.html
+	   deleted:    looginenmalli/uml/doc/EARoot/EA1/EA10.png
+	   deleted:    looginenmalli/uml/doc/EARoot/EA1/EA11.html
+    ...
+    Changes not staged for commit:
+    (use "git add <file>..." to update what will be committed)
+    (use "git restore <file>..." to discard changes in working directory)
+	   modified:   looginenmalli/uml/ry-yhteiset.eap
+	   modified:   looginenmalli/uml/ry-yhteiset.xml
+
+    Untracked files:
+    (use "git add <file>..." to include in what will be committed)
+	   looginenmalli/uml/doc/EARoot/
+	   looginenmalli/uml/doc/css/
+	   looginenmalli/uml/doc/images/
+	   looginenmalli/uml/doc/js/
+   ```
+1. Lisää ja commitoi tehdyt muutokset
+   ```sh
+   $ git add looginenmalli/uml/tonttijakosuunnitelma.eap looginenmalli/uml/tonttijakosuunnitelma.xml looginenmalli/uml/doc/
+   $ git commit -m "<tehtyjen muutosten kuvausteksti kompaktisti>"
+   ```
+1. Varmista, että paikallinen develop-haarasi on ajan tasalla päärepon develop-haaran kanssa:
+   ```sh
+   $ git checkout develop
+   $ git pull https://github.com/sykefi/Tonttijakosuunnitelman-tietomalli.git develop
+   ```
+   Mikäli pull-operaatio tuotti muutoksia paikalliseen tietomalliin, tarkista huolellisesti, että et ylikirjoita niitä omilla muutoksillasi. Voit avata muokatun develop-haaran eap-tiedoston (tai tuoda XMI-tiedosto) EA:ssa ja viedä sen Publish/Export-XML/Export XML for Current Package -toiminnolla erilliseen työtiedostoon. Sen jälkeen siirry taas feature/<uusi_muutos> -haaraan, avaa sen mukainen malli EA:lla ja käytä Import-XML/Merge Model XMI into Current Package -toimintoa. Kun muutokset on yhdistetty, commitoi yhdistyt muutokset feature/<uusi_muutos> -haaraan.
+1. Jos feature-haara on olemassa vain paikallisesti, eikä sitä ole vielä työnnetty forkaamaasi etärepoon, tee feature-haaraan rebase (muuttaa feature-haaraan tehdyt commitit kuten ne kaikki olisi tehty develop-haaraan kärkeen, jolloin muutoshistoria ei mene sekaisin muiden saman aikaan tehtyjen muutosten kanssa). **Huom!** Älä ikinä käytä rebasea, jos olet työntänyt feature-haarasi etärepoon siten, että muilla on siihen pääsy, tai jos olet tehnyt siitä pull requestin, ks. [Golden rule of rebasing](https://www.atlassian.com/git/tutorials/merging-vs-rebasing#the-golden-rule-of-rebasing).
+   ```sh
+   $ git checkout feature/<uusi_muutos>
+   # yliajaa kaikki develop-haarassa mahdollisesti olevat muutokset, jotka on tehty
+   # sen jälkeen kun feature-haara on luotu.
+   # develop-haaran mahdolliset muutokset pitää olla tässä vaiheessa yhdistetty EA:lla 
+   # feature-haaran malliin. XML/HTML-tiedostojen muutosten rivipohjainen yhdistäminen
+   # ei yleensä onnistu gitillä. Huomaa, että "theirs" vastaa rebasessa mergen "ours" -strategiaa:
+   $ git rebase -s theirs develop
+   ```
+   
+   Mikäli feature-haara on olemassa forkatussa etärepossa, ja erityisesti, jos siitä on jo tehty pull request päärepoon, tee rebasen sijaan merge develop-haarasta feature-haaraan, sillä rebase poistaa ja lisää tehdyt commitit uudelleen eri kohtaan ja eri tunnuksilla, mikä sotkee pull requestin.
+   ```sh
+   $ git checkout feature/<uusi_muutos>
+   # yliajaa kaikki develop-haarassa mahdollisesti olevat muutokset,
+   # develop-haaran mahdolliset muutokset pitää olla tässä vaiheessa yhdistetty EA:lla
+   # feature-haaran malliin. XML/HTML-tiedostojen muutosten rivipohjainen yhdistäminen
+   # ei yleensä onnistu gitillä:
+   $ git merge -s ours develop
+   ```
+1. Työnnä muutettu feature-haara omaan forkattuun etärepoosi talteen
+   ```sh
+   $ git push -u origin feature/<uusi_muutos>
+   ```
+1. Tee [pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests) forkkisi **feature/<uusi_muutos>-haarasta** [päärepon](https://github.com/sykefi/Tonttijakosuunnitelman-tietomalli) **develop-haaraan**. [Linkkaa pull request](https://docs.github.com/en/issues/tracking-your-work-with-issues/linking-a-pull-request-to-an-issue) päärepon ko. muutostarpeen kuvaavaan seikkaan. 
+1. Päärepon admin arvioi muutoksen ja hyväksyy sen mahdollisten muutosten jälkeen päärepon develop-haaraan, mistä se viedään seuraavaan sopivaan julkaisuversioon. Jos teet vielä muutoksia feature-haaran, ja sinun pitää yhdistää muutoksia muista haaroista, muista käyttää merge-, ei rebase -strategiaa (esim. ```git pull``` ei ```git pull --rebase``` tai ```git fetch && git merge``` ei ```git fetch && git rebase```).
+1. Kun pull request on hyväksytty ja muutokset yhdistetty päärepon develop-haaraan, päivitä oman forkkisi develop-haara ajantasalle.
+   ```sh
+   $ git checkout develop
+   $ git pull https://github.com/sykefi/Tonttijakosuunnitelman-tietomalli.git develop
+   $ git push origin develop
+   ```
+1. Kun olet tarkistanut muutoksen, voit poistaa feature-haaran sekä paikallisesti että omasta forkistasi:
+   ```sh
+   $ git branch -d feature/<uusi_muutos>
+   $ git push -d origin feature/<uusi_muutos>
+   ```
+1. Halutessasi voi päivittää myös oman forkkisi main/master -haaran ajantasalle mahdollisten päähaarän julkaisujen kanssa:
+   ```sh
+   $ git checkout main
+   $ git pull https://github.com/sykefi/Tonttijakosuunnitelman-tietomalli.git main
+   $ git push origin main
+   ```
