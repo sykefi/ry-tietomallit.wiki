@@ -246,7 +246,7 @@ Julkaisuversion tägäämisen jälkeen se voidaan julkaista Rakennetun ympärist
     $ git commit -m "Lisätty tietomallimodulin tonttijakosuunnitelma julkaisuversio v2.1.0"
     $ git push
     ```
-1. Tarkista että päivitetyn/uuden dev-haaran dokumentaatio tulee näkyviin [Rakennetun ympäristön tietomallit](https://tietomallit.ymparisto.fi) -sivustolla. Sivuston generoinnissa menee pushauksen jälkeen muutama minuutti.
+1. Tarkista että uuden version dokumentaatio tulee näkyviin [Rakennetun ympäristön tietomallit](https://tietomallit.ymparisto.fi) -sivustolla. Sivuston generoinnissa menee pushauksen jälkeen muutama minuutti.
 1. Tiedota Semanttisen yhteentoimivuuden teemaryhmälle, että uusi versio on nyt julkaistu.
 
 ## Uuden korjausversion teko tietomallista
