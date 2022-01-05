@@ -110,7 +110,7 @@ Alla käytetään Tonttijakosuunnitelman repoa esimerkkinä, jos muokkaa muuta t
    $ git checkout develop
    $ git pull https://github.com/sykefi/Tonttijakosuunnitelman-tietomalli.git develop
    ```
-   Mikäli pull-operaatio tuotti muutoksia paikalliseen tietomalliin, tarkista huolellisesti, että et ylikirjoita niitä omilla muutoksillasi. Voit avata muokatun develop-haaran eap-tiedoston (tai tuoda XMI-tiedosto) EA:ssa ja viedä sen Publish/Export-XML/Export XML for Current Package -toiminnolla erilliseen työtiedostoon. Sen jälkeen siirry taas feature/<uusi_muutos> -haaraan, avaa sen mukainen malli EA:lla ja käytä Import-XML/Merge Model XMI into Current Package -toimintoa. Kun muutokset on yhdistetty, commitoi yhdistyt muutokset feature/<uusi_muutos> -haaraan.
+   Mikäli pull-operaatio tuotti muutoksia paikalliseen tietomalliin, on päärepon develop-haaraan tehty muutoksia sen jälkeen kun feature-haara tehtiin. Tarkista huolellisesti, että et tahattomasti ylikirjoita tehtyjä muutoksia omilla muutoksillasi. Voit avata muokatun develop-haaran eap-tiedoston (tai tuoda XMI-tiedosto) EA:ssa ja viedä sen Publish/Export-XML/Export XML for Current Package -toiminnolla erilliseen työtiedostoon. Sen jälkeen siirry taas feature/<uusi_muutos> -haaraan, avaa sen mukainen malli EA:lla ja käytä Import-XML/Merge Model XMI into Current Package -toimintoa. Kun muutokset on yhdistetty, commitoi yhdistyt muutokset feature/<uusi_muutos> -haaraan.
 
 ### Muutosten tarjoaminen päärepoon
 
