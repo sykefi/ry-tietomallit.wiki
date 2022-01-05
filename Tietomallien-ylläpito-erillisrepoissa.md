@@ -266,12 +266,15 @@ Julkaisuversion tägäämisen jälkeen se voidaan julkaista Rakennetun ympärist
 
 Tämän ohjeen mukaan tietomallin korjausversion (ns. hotfix) voi tehdä vain viimeisimpää julkaisuversioon. Mikäli on tarpeen tehdä korjauksia myös aiempiin julkaisuversioihin, menee repo-haarojen hallinta astetta monimutkaisemmaksi, sillä tällöin kullakin julkaisuversiolle pitää tehdä oma support-haaransa, josta korjausversiot voidaan julkaista ilman että mukaan tulee myöhempien julkaisuversioiden muutoksia.
 
+1. Tee uusi issue korjaustarpeesta tietomallin repoon, ellei jo sinne muiden toimesta raportoitu.
+1. Tiedota korjaustarpeesta Semanttisen yhteentoimivuuden teemaryhmälle tai suoraan sopivalle alaryhmälle.
+1. Kun Semanttisen yhteentoimivuuden teemaryhmä päättää, että korjaus voidaan tehdä, tietomallirepon hallinnoija voi joko itse tehdä korjauksen, tai pyytää kehittäjää tekemään sen omassa forkissaan ja tekemään korjauksesta pull requestin. Alla ensimmäisen vaihtoehdon mukainen prosessi, joka sopii pieniin muutoksiin (kovin suuria ei voi korjauksina tehdäkään).
 1. Tee uusi hotfix-haara viimeisimmästä master-haarasta (tämä on aina viimeisimmän julkaisun tasalla):
    ```sh
    $ git checkout -b hotfix/2.1.1 master
    ```
-1. Tee korjaus tietomallin dokumentaatioon tai/ja UML-malliin.
-1. Kuvaa tehty muutos muutosloki-tiedostoon.
+1. Tee korjaus tietomallin dokumentaatioon tai/ja UML-malliin, ks. [UML-mallin muokkaus EA:lla](#uml-mallin-muokkaus-ealla).
+1. Kuvaa tehty muutos muutosloki-tiedostoon oman versionumeronsa alle.
 1. Commitoi muutokset.
 1. Tee versiotägi ja merge takaisin develop-haaraan:
    ```sh
