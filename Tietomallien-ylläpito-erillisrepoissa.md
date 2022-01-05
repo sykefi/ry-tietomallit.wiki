@@ -182,3 +182,4 @@ Alla käytetään Tonttijakosuunnitelman repoa esimerkkinä, jos muokkaa muuta t
        $ git commit -m "Lisätty/Päivitetty tietomallimodulin tonttijakosuunnitelma dev-versio"
        $ git push
        ```
+    1. Tarkista että päivitetyn/uuden dev-haaran dokumentaatio tulee näkyviin [Rakennetun ympäristön tietomallit](https://tietomallit.ymparisto.fi) -sivustolla. Sivuston generoinnissa menee pushauksen jälkeen muutama minuutti. 
