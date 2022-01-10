@@ -107,7 +107,7 @@ Tässä ohjeessa käytetään [Enterprise Architect](https://sparxsystems.com/pr
    ```
 1. Lisää ja commitoi tehdyt muutokset
    ```sh
-   $ git add looginenmalli/uml/tonttijakosuunnitelma.eap looginenmalli/uml/tonttijakosuunnitelma.xml looginenmalli/uml/doc/
+   $ git add looginenmalli/uml/*.eap looginenmalli/uml/*.xml looginenmalli/uml/doc/
    $ git commit -m "<tehtyjen muutosten kuvausteksti kompaktisti>"
    ```
 1. Varmista, että paikallinen develop-haarasi on ajan tasalla päärepon develop-haaran kanssa:
