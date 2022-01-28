@@ -12,33 +12,33 @@ Muutokset tietomallikohtaisissa repoissa eivät automaattisesti vaikuta Rakennet
 
 Sivuston lähdekoodin hakemistorakenne on seuraava:
 * [README.md](../README.md): ry-tietomallit -repon README-kehittäjäohje
-* [docs/](../docs/): GitHub Pages -sisällön juuri
-   * [index.md](index.md): etusivun sisältö.
-   * [_data/](../docs/_data/): sivuston generoinnissa hyödynnettävä koneluettava, yaml-muotoinen data
-      * [modules/](../docs/_data/modules/): tietomalli- ja kehitysprojektimodulien konfiguraatiot
-      * [topnavigation.yml](../docs/_data/topnavigation.yml): yläpalkissa esitettävä päätason navigaatiorakenne.
-    * [_includes/](../docs/_includes/): sisältösivuilla hyödynnettävät [HTML/Liquid-makrot](./Sisältömakrot)
-       * [common/](../docs/_includes/common/): erillisestä GitHub-reposta [rytm-jekyll-includes](https://github.com/sykefi/rytm-jekyll-includes) linkitetyt [Kaavamääräysoppaat-sivuston](https://sykefi.github.io/kaavamaaraysoppaat/) kanssa yhteiset HTML/Liquid-makrot.
-    * [_layouts/](../docs/_layouts/): HTML-sivupohjat
-       * [default.html](../docs/_layouts/default.html): oletussivupohja
-       * [ea-frame.html](../docs/_layout/ea-frame.html): Entreprise Architect -sovelluksella generoitujen HTML-raporttien upottamiseen suunniteltu sivupohja.
-       * [redirect-to-module-default.html](../docs/_layout/redirect-to-module-default.html): ohjaa kävijän automaattisesti sivun osoitepolun mukaisen modulin oletusversion oletussivulle. Käytetään tyhjien välitason hakemistojen index.md-tiedostoissa.
-       * [redirect.html](../docs/_layout/redirect-to-module-default.html): yleinen uudelleenohjauspohja.
-       * [sidebarright.html](../docs/_layout/sidebarright.html): vanha sivupalkin sisältävä pohja, ei käytössä.
-    * [assets/](../docs/assets/)
-       * [css/](../docs/assets/css/): sivuston tyylit, kielenä [Sass](https://sass-lang.com/).
-       * [fonts/](../docs/assets/fonts/): kirjasinlajit
-       * [img/](../docs/assets/fonts/img/): yleisesti käytettävät kuvatiedostot
-    * [kehitys/](../docs/kehitys/): kehitysprojektien modulit
-    * [ry-yhteiset/](../docs/ry-yhteiset/): Yhteiset komponentit -tietomoduli
-    * [kaavatiedot/](../docs/kaavatiedot/): Kaavatietomallin tietomoduli
-         * [soveltamisprofiili/asemakaava/](../docs/kaavatiedot/soveltamisprofiili/asemakaava/): Asemakaavan soveltamisprofiilin tietomoduli
-         * [soveltamisprofiili/yleiskaava/](../docs/kaavatiedot/soveltamisprofiili/yleiskaava/): Yleiskaavan soveltamisprofiilin tietomoduli
-    * [tonttijakosuunnitelma/](../docs/tonttijakosuunnitelma/): Tonttijakosuunnitelman tietomallin tietomoduli
-    * [rakennuskohteet/](../docs/rakennuskohteet/): Rakennuskohteiden ja huoneistojen tietomallin tietomoduli
-    * [rakentamisenluvat/](../docs/rakentamisenluvat/): Rakentamiseen liittyvien lupapäätösten tietomallin tietomoduli
+* [docs/](../tree/main/docs/): GitHub Pages -sisällön juuri
+   * [index.md](../tree/main/docs/index.md): etusivun sisältö.
+   * [_data/](../tree/main/docs/_data/): sivuston generoinnissa hyödynnettävä koneluettava, yaml-muotoinen data
+      * [modules/](../tree/main/docs/_data/modules/): tietomalli- ja kehitysprojektimodulien konfiguraatiot
+      * [topnavigation.yml](../tree/main/docs/_data/topnavigation.yml): yläpalkissa esitettävä päätason navigaatiorakenne.
+    * [_includes/](../tree/main/docs/_includes/): sisältösivuilla hyödynnettävät [HTML/Liquid-makrot](./Sisältömakrot)
+       * [common/](../tree/main/docs/_includes/common/): erillisestä GitHub-reposta [rytm-jekyll-includes](https://github.com/sykefi/rytm-jekyll-includes) linkitetyt [Kaavamääräysoppaat-sivuston](https://sykefi.github.io/kaavamaaraysoppaat/) kanssa yhteiset HTML/Liquid-makrot.
+    * [_layouts/](../tree/main/docs/_layouts/): HTML-sivupohjat
+       * [default.html](../tree/main/docs/_layouts/default.html): oletussivupohja
+       * [ea-frame.html](../tree/main/docs/_layout/ea-frame.html): Entreprise Architect -sovelluksella generoitujen HTML-raporttien upottamiseen suunniteltu sivupohja.
+       * [redirect-to-module-default.html](../tree/main/docs/_layout/redirect-to-module-default.html): ohjaa kävijän automaattisesti sivun osoitepolun mukaisen modulin oletusversion oletussivulle. Käytetään tyhjien välitason hakemistojen index.md-tiedostoissa.
+       * [redirect.html](../tree/main/docs/_layout/redirect-to-module-default.html): yleinen uudelleenohjauspohja.
+       * [sidebarright.html](../tree/main/docs/_layout/sidebarright.html): vanha sivupalkin sisältävä pohja, ei käytössä.
+    * [assets/](../tree/main/docs/assets/)
+       * [css/](../tree/main/docs/assets/css/): sivuston tyylit, kielenä [Sass](https://sass-lang.com/).
+       * [fonts/](../tree/main/docs/assets/fonts/): kirjasinlajit
+       * [img/](../tree/main/docs/assets/fonts/img/): yleisesti käytettävät kuvatiedostot
+    * [kehitys/](../tree/main/docs/kehitys/): kehitysprojektien modulit
+    * [ry-yhteiset/](../tree/main/docs/ry-yhteiset/): Yhteiset komponentit -tietomoduli
+    * [kaavatiedot/](../tree/main/docs/kaavatiedot/): Kaavatietomallin tietomoduli
+         * [soveltamisprofiili/asemakaava/](../tree/main/docs/kaavatiedot/soveltamisprofiili/asemakaava/): Asemakaavan soveltamisprofiilin tietomoduli
+         * [soveltamisprofiili/yleiskaava/](../tree/main/docs/kaavatiedot/soveltamisprofiili/yleiskaava/): Yleiskaavan soveltamisprofiilin tietomoduli
+    * [tonttijakosuunnitelma/](../tree/main/docs/tonttijakosuunnitelma/): Tonttijakosuunnitelman tietomallin tietomoduli
+    * [rakennuskohteet/](../tree/main/docs/rakennuskohteet/): Rakennuskohteiden ja huoneistojen tietomallin tietomoduli
+    * [rakentamisenluvat/](../tree/main/docs/rakentamisenluvat/): Rakentamiseen liittyvien lupapäätösten tietomallin tietomoduli
 
-Uusille tietomoduleille lisätään omat hakemistonsa [docs/](../docs/)-hakemiston alihakemistoiksi.
+Uusille tietomoduleille lisätään omat hakemistonsa [docs/](../tree/main/docs/)-hakemiston alihakemistoiksi.
 
 ## Sisällöt
 
@@ -64,7 +64,7 @@ Kehitysprojektien materiaalien julkaisut tehdään ko. projektin omassa hakemist
 
 ### Navigaatio
 
-Sivuston navigaatiorakenne on kaksitasoinen: Päätason navigaatio yläpalkissa ja sen pudotusvalikoissa, ja kukin sisältömodulin sisäinen navigaatio vasemman reunan navigaatiopuuna. Molemmat navigaatiot tuotetaan automaattisesti sivuston kääntämisen yhteydessä Jekyll/Liquid -makroilla perustuen [_data](../_data/)-kansion YAML-konfiguraatiotiedostoihin. Päätason navigaatiota ohjataan tiedostolla [topnavigation.yml](../_data/topnavigation.yml), jonka rakenne on seuraava:
+Sivuston navigaatiorakenne on kaksitasoinen: Päätason navigaatio yläpalkissa ja sen pudotusvalikoissa, ja kukin sisältömodulin sisäinen navigaatio vasemman reunan navigaatiopuuna. Molemmat navigaatiot tuotetaan automaattisesti sivuston kääntämisen yhteydessä Jekyll/Liquid -makroilla perustuen [_data](../tree/main/docs/_data/)-kansion YAML-konfiguraatiotiedostoihin. Päätason navigaatiota ohjataan tiedostolla [topnavigation.yml](../tree/main/docs/_data/topnavigation.yml), jonka rakenne on seuraava:
 
 ```yaml
 - groupId: "yhteiset"
