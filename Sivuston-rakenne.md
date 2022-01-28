@@ -21,10 +21,9 @@ Sivuston lähdekoodin hakemistorakenne on seuraava:
        * [common/](../tree/main/docs/_includes/common/): erillisestä GitHub-reposta [rytm-jekyll-includes](https://github.com/sykefi/rytm-jekyll-includes) linkitetyt [Kaavamääräysoppaat-sivuston](https://sykefi.github.io/kaavamaaraysoppaat/) kanssa yhteiset HTML/Liquid-makrot.
     * [_layouts/](../tree/main/docs/_layouts/): HTML-sivupohjat
        * [default.html](../tree/main/docs/_layouts/default.html): oletussivupohja
-       * [ea-frame.html](../tree/main/docs/_layout/ea-frame.html): Entreprise Architect -sovelluksella generoitujen HTML-raporttien upottamiseen suunniteltu sivupohja.
-       * [redirect-to-module-default.html](../tree/main/docs/_layout/redirect-to-module-default.html): ohjaa kävijän automaattisesti sivun osoitepolun mukaisen modulin oletusversion oletussivulle. Käytetään tyhjien välitason hakemistojen index.md-tiedostoissa.
-       * [redirect.html](../tree/main/docs/_layout/redirect-to-module-default.html): yleinen uudelleenohjauspohja.
-       * [sidebarright.html](../tree/main/docs/_layout/sidebarright.html): vanha sivupalkin sisältävä pohja, ei käytössä.
+       * [ea-frame.html](../tree/main/docs/_layouts/ea-frame.html): Entreprise Architect -sovelluksella generoitujen HTML-raporttien upottamiseen suunniteltu sivupohja.
+       * [redirect-to-module-default.html](../tree/main/docs/_layouts/redirect-to-module-default.html): ohjaa kävijän automaattisesti sivun osoitepolun mukaisen modulin oletusversion oletussivulle. Käytetään tyhjien välitason hakemistojen index.md-tiedostoissa.
+       * [redirect.html](../tree/main/docs/_layouts/redirect-to-module-default.html): yleinen uudelleenohjauspohja.
     * [assets/](../tree/main/docs/assets/)
        * [css/](../tree/main/docs/assets/css/): sivuston tyylit, kielenä [Sass](https://sass-lang.com/).
        * [fonts/](../tree/main/docs/assets/fonts/): kirjasinlajit
