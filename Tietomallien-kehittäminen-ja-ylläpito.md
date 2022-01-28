@@ -12,7 +12,7 @@ Tietomallien kehitysprosessi kulkee seuraavasti:
 1. Kehittäjätaho tekee oman [forkin](https://docs.github.com/en/get-started/quickstart/fork-a-repo) tietomallireposta ja työstää muutokset omissa feature-haaroissaan ja dokumentoi tehdyt muutokset tietomallin muutosloki-sivulle, ks. [Kehittäjän työskentely tietomallin muutoksen parissa](#kehittäjän-työskentely-tietomallin-muutoksen-parissa).
 1. Kun tietyn muutoksen työ on valmis, kehittäjä tekee feature-haarasta pull requestin päärepon develop-haaraan.
 1. Tietomallirepon hallinnoija arvio muutoksen teknisesti ja pyytää tarvittaessa muutoksia kehittäjätaholta.
-1. Kun muutos on teknisesti kunnossa repon hallinnoija hyväksyy pull requestin ja yhdistää muutoksen repon develop-haaraan, ja päivittää sen näkyville ko. tietomallin dev-versiona Rakennetun ympäristön tietomallit-sivustolla, ks [Tietomallimuutoksen hyväksyminen forkista päärepoon](#tietomallimuutoksen-hyväksyminen-forkista-päärepoon).
+1. Kun muutos on teknisesti kunnossa repon hallinnoija hyväksyy pull requestin ja yhdistää muutoksen repon develop-haaraan, ja päivittää sen näkyville ko. tietomallin dev-versiona Rakennetun ympäristön tietomallit-sivustolla, ks. [Tietomallimuutoksen hyväksyminen forkista päärepoon](#tietomallimuutoksen-hyväksyminen-forkista-päärepoon).
 1. Muutoksen toteuttamisesta vastuussa oleva Semanttisen yhteentoimivuuden teemaryhmän aliryhmä käsittelee muutoksen toteutuksen sekä päättää sille julkaisuversion ja muutoksen merkittävyyden käyttäen [semanttista versionumerointipolitiikka](https://semver.org/) (major/minor/patch). Samassa julkaisuversiossa on yleensä mukana useita muutoksia, mikäli kyseessä ei ole korjauspäivitys. Käsittelyssä  voidaan hyödyntää Rakennetun ympäristön tietomallit -sivulle julkaistua dev-versiota tietomallista, jossa ehdotettu muutos on kuvattu. 
 1. Kun Semanttisen yhteentoimivuuden teemaryhmässä on päätetty uudesta julkaisuversiosta ja siihen sisällytettävistä muutoksista, tekee tietomallirepon hallinnoija reposta uuden julkaisuversion, ks. [Julkaisuversion luominen](#julkaisuversion-luominen).
 1. Julkaisuversio julkaistaan lopullisen versionnumeronsa mukaisena pysyvänä versionaan Rakennetun ympäristön tietomallit -sivustolla, ks. [Julkaisuversion julkaisu sivustolla](#julkaisuversion-julkaisu-sivustolla). Tietomallin dev-versio voi myös edelleen lisäksi olla näkyvillä osoittaen develop-haaran uusimpaan muutokseen.
@@ -191,7 +191,7 @@ Kuva 3: HTML-raportin generointi.
        $ mkdir docs/tonttijakosuunnitelma
        $ touch docs/_data/modules/tonttijakosuunnitelma.yml
        ```
-       Laadi tietomallimodulin yaml-kuvaus kuten kuvattu erillisessa ohjeessa.
+       Laadi tietomallimodulin yaml-kuvaus kuten kuvattu [erillisessa ohjeessa](./Modulien-konfigurointi).
     1. Jos tietomallista ei ole dev-versiota sivustolla (hakemistoa docs/tonttijakosuunnitelma/dev ei ole), tee se uutena git-submodulina:
        ```sh
        $ cd <oma_git_juurihakemisto>/ry-tietomallit
