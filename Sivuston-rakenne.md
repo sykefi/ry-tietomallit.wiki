@@ -11,14 +11,14 @@ Muutokset tietomallikohtaisissa repoissa eivät automaattisesti vaikuta Rakennet
 ## Hakemistorakenne
 
 Sivuston lähdekoodin hakemistorakenne on seuraava:
-* [README.md](../README.md): ry-tietomallit -repon README-kehittäjäohje
+* [README.md](../blob/main/README.md): ry-tietomallit -repon README-kehittäjäohje
 * [docs/](../tree/main/docs/): GitHub Pages -sisällön juuri
    * [index.md](../tree/main/docs/index.md): etusivun sisältö.
    * [_data/](../tree/main/docs/_data/): sivuston generoinnissa hyödynnettävä koneluettava, yaml-muotoinen data
       * [modules/](../tree/main/docs/_data/modules/): tietomalli- ja kehitysprojektimodulien konfiguraatiot
       * [topnavigation.yml](../tree/main/docs/_data/topnavigation.yml): yläpalkissa esitettävä päätason navigaatiorakenne.
     * [_includes/](../tree/main/docs/_includes/): sisältösivuilla hyödynnettävät [HTML/Liquid-makrot](./Sisältömakrot)
-       * [common/](../tree/main/docs/_includes/common/): erillisestä GitHub-reposta [rytm-jekyll-includes](https://github.com/sykefi/rytm-jekyll-includes) linkitetyt [Kaavamääräysoppaat-sivuston](https://sykefi.github.io/kaavamaaraysoppaat/) kanssa yhteiset HTML/Liquid-makrot.
+       * ```common/```: erillisestä GitHub-reposta [rytm-jekyll-includes](https://github.com/sykefi/rytm-jekyll-includes) linkitetyt [Kaavamääräysoppaat-sivuston](https://sykefi.github.io/kaavamaaraysoppaat/) kanssa yhteiset HTML/Liquid-makrot.
     * [_layouts/](../tree/main/docs/_layouts/): HTML-sivupohjat
        * [default.html](../tree/main/docs/_layouts/default.html): oletussivupohja
        * [ea-frame.html](../tree/main/docs/_layouts/ea-frame.html): Entreprise Architect -sovelluksella generoitujen HTML-raporttien upottamiseen suunniteltu sivupohja.
@@ -53,7 +53,7 @@ Kuva 1: Tietomallimodulien liittäminen git submodule -toiminnolla
 
 GitHub Pages -julkaisumekanismi suorittaa automaattisesti modulilinkin sisältämän commit-tunnuksen mukaisten tietojen hakemisen viitatusta julkisesta git-reposta sivuston generoinnin yhteydessä, joten generoitu sivusto vastaa sisällöltään tilannetta, jossa submodule-linkit olisi korvattu kopioilla linkitetyn repon sisällöstä.
 
-Ajantasainen lista linkitetyistä moduleista löytyy ry-tietomallit-repon etusivun [kehittäjäohjeesta](../README.md).
+Ajantasainen lista linkitetyistä moduleista löytyy ry-tietomallit-repon etusivun [kehittäjäohjeesta](../).
 
 ### Kehitysprojektit ja ohjeet
 
