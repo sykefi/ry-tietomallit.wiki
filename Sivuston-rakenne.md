@@ -63,7 +63,7 @@ Kehitysprojektien materiaalien julkaisut tehdään ko. projektin omassa hakemist
 
 ### Navigaatio
 
-Sivuston navigaatiorakenne on kaksitasoinen: Päätason navigaatio yläpalkissa ja sen pudotusvalikoissa, ja kukin sisältömodulin sisäinen navigaatio vasemman reunan navigaatiopuuna. Molemmat navigaatiot tuotetaan automaattisesti sivuston kääntämisen yhteydessä Jekyll/Liquid -makroilla perustuen [_data](../tree/main/docs/_data/)-kansion YAML-konfiguraatiotiedostoihin. Päätason navigaatiota ohjataan tiedostolla [topnavigation.yml](../tree/main/docs/_data/topnavigation.yml), jonka rakenne on seuraava:
+Sivuston navigaatiorakenne on kaksitasoinen: Päätason navigaatio yläpalkissa ja sen pudotusvalikoissa, ja kukin sisältömodulin sisäinen navigaatio vasemman reunan navigaatiopuuna. Molemmat navigaatiot tuotetaan automaattisesti sivuston kääntämisen yhteydessä Jekyll/Liquid -makroilla perustuen [_data](../tree/main/docs/_data/)-kansion YAML-kielisiin konfiguraatiotiedostoihin. Päätason navigaatiota ohjataan tiedostolla [topnavigation.yml](../tree/main/docs/_data/topnavigation.yml), jonka rakenne on seuraava:
 
 ```yaml
 - groupId: "yhteiset"
@@ -96,9 +96,9 @@ Juuritason objektilistan perusteella luodaan yläpalkin navigaatiorakenne.
 * ```title```-kentän arvo näytetään valikon otsikkona.
 * ```nav_items```-kentän arvolista kuvaa kunkin pudotusvalikon sisällön
    * objektit, joilla on kentän ```type``` arvona ```module``` tulkitaan sisältömoduleiksi, joide osalta tuotetaan ko. modulin konfiguraatiotiedoston perusteella linkin otsikko ja oletusversion ja -sivun mukainen linkki.
-   * objektit, joilla on kentän ```type``` arvona ```linki``` tulkitaan sivuston ulkoisiksi linkeiksi, joiden sisältö kuvataan sen sisältämien ```title```- ja ```href```-kenttien avulla.
+   * objektit, joilla on kentän ```type``` arvona ```link``` tulkitaan sivuston ulkoisiksi linkeiksi, joiden sisältö kuvataan sen sisältämien ```title```- ja ```href```-kenttien avulla.
 
-Päätason navigaation tyylityksessä on varauduttu 4-6 päätason pudotusvalikkoon, riippuen niiden otsikoiden pituudesta. Jos valikkoja on enemmän, ne eivät välttämättä mahdu kunnolla yläpalkkiin.
+Päätason navigaation tyylityksessä on varauduttu 4-6 päätason pudotusvalikkoon, riippuen niiden otsikoiden pituudesta. Jos valikkoja on enemmän, ne eivät välttämättä mahdu kunnolla yläpalkkiin. Sisäkkäisiä navigaatioryhmiä ei tueta, eli kunkin pudotuvalikon (yksi groupId) alla voi olla vain yksi taso nav_items-taulukkoja.
 
 Kunkin modulin sisäisen navigaatiorakenteen konfigurointi ja sidonnaisuus modulin versiovalitsimeen on kuvattu [Modulien konfigurointi](./Modulien-konfigurointi)-sivulla.
 
