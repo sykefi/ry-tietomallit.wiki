@@ -25,6 +25,7 @@ versions: # ry-tietomallit -sivustolla julkaistujen versioiden tiedot
   - id: "dev"
     title: "Seuraava kehitysversio"
     path: "dev"
+    git-branch: "develop" # git-repon haara, annettava jos ei oletushaara
     development: true # kyseessä on kehitysversio, joka voi vielä muuttua
     dependencies: # ko. version riippuvuudet muista moduleista ja niiden versioista. Käytetään muodostettaessa modulien kuvaussivujen välisiä, versiokohtaisia linkkejä
       - moduleId: "yhteisetkomponentit"
