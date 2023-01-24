@@ -1,6 +1,6 @@
 Muokattaessa erillisessä GitHub-repossa ylläpidettävää UML-tietomallia [Enterpise Architect](https://sparxsystems.com/products/ea/):illa (EA) kannattaa toimia seuraavien ohjeiden mukaan, jotta EA:ssa tehtävät muutokset tulevat hallitusti GitHubiin osana Rakennetun ympäristön tietomallien hallintamallin mukaista muutosprosessia.
 
-Seuraavassa oletetaan, että repoa hallitaan [OneFlow-menetelmän develop + master -variaation mukaisesti](https://www.endoflineblog.com/oneflow-a-git-branching-model-and-workflow#variation-develop-master), eli siinä on kaksi pitkä-aikaista haaraa (```main/master``` ja ```develop```), ja kukin kehitystoimenpide tehdään omassa väliaikaisessa feature-haarassaan, joka mergetään takaisin develop-haaraan ja poistetaan kun muutos on valmis. Julkaisuversiot tehdään omissa väliaikaisissa release-haaroissaan halutun develop-commitin kohdalta, viedään versionumero-tageineen takaisiin develop-haaraan, poistetaan release-haara, ja siirretään master-haaran osoitin tehdyn release-tagin kohdalle.
+Seuraavassa oletetaan, että repoa hallitaan [OneFlow-menetelmän develop + master -variaation mukaisesti](https://www.endoflineblog.com/oneflow-a-git-branching-model-and-workflow#variation-develop-master), eli siinä on kaksi pitkä-aikaista haaraa (```main/master``` ja ```develop```), ja kukin kehitystoimenpide tehdään omassa väliaikaisessa feature-haarassaan, joka mergetään takaisin develop-haaraan ja poistetaan kun muutos on valmis. Julkaisuversiot tehdään omissa väliaikaisissa release-haaroissaan halutun develop-commitin kohdalta, viedään versionumero-tageineen takaisiin develop-haaraan, poistetaan release-haara, ja siirretään main-haaran osoitin tehdyn release-tagin kohdalle.
 
 Tässä oletetaan myös, että kaikki tietomallirepot ovat keskitetysti hallittuja [sykefi](https://github.com/sykefi/)-GitHub -organisaation alla. 
 
@@ -243,7 +243,7 @@ Kun Semanttisen yhteentoimivuuden teemaryhmässä on päätetty uudesta julkaisu
    ```sh
    $ git checkout main
    $ git merge --ff-only v2.1.0
-   $ git push origin master
+   $ git push origin main
 
 ### Julkaisuversion julkaisu sivustolla
 
@@ -286,9 +286,9 @@ Tämän ohjeen mukaan tietomallin korjausversion (ns. hotfix) voi tehdä vain vi
 1. Tee uusi issue korjaustarpeesta tietomallin repoon, ellei jo sinne muiden toimesta raportoitu.
 1. Tiedota korjaustarpeesta Semanttisen yhteentoimivuuden teemaryhmälle tai suoraan sopivalle alaryhmälle.
 1. Kun Semanttisen yhteentoimivuuden teemaryhmä päättää, että korjaus voidaan tehdä, tietomallirepon hallinnoija voi joko itse tehdä korjauksen, tai pyytää kehittäjää tekemään sen omassa forkissaan ja tekemään korjauksesta pull requestin. Alla ensimmäisen vaihtoehdon mukainen prosessi, joka sopii pieniin muutoksiin (kovin suuria ei voi korjauksina tehdäkään).
-1. Tee uusi hotfix-haara viimeisimmästä master-haarasta (tämä on aina viimeisimmän julkaisun tasalla):
+1. Tee uusi hotfix-haara viimeisimmästä main-haarasta (tämä on aina viimeisimmän julkaisun tasalla):
    ```sh
-   $ git checkout -b hotfix/2.1.1 master
+   $ git checkout -b hotfix/2.1.1 main
    ```
 1. Tee korjaus tietomallin dokumentaatioon tai/ja UML-malliin, ks. [UML-mallin muokkaus EA:lla](#uml-mallin-muokkaus-ealla).
 1. Kuvaa tehty muutos muutosloki-tiedostoon oman versionumeronsa alle.
@@ -307,5 +307,5 @@ Tämän ohjeen mukaan tietomallin korjausversion (ns. hotfix) voi tehdä vain vi
    ```sh
    $ git checkout main
    $ git merge --ff-only v2.1.1
-   $ git push origin master
+   $ git push origin main
 1. Julkaise korjausversio Rakennetun ympäristön tietomallit -sivustolla [samoin kuin julkaisuversion kanssa](#julkaisuversion-julkaisu-sivustolla).
