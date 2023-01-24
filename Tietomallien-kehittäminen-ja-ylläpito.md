@@ -226,7 +226,7 @@ Kun Semanttisen yhteentoimivuuden teemaryhmässä on päätetty uudesta julkaisu
 1. Tutki mikä develop-haaran commit sisältää kaikki ko. julkaisuun (tässä versio 2.1.0) halutut muutokset (oletataan tässä esimerkissä että se on 9efc5d)
 1. Tee uusi release haara ko. commitista:
    ```sh
-   $ checkout -b release/2.1.0 9efc5d
+   $ git checkout -b release/2.1.0 9efc5d
    ```
 1. Tarkista, että julkaistavan tietomallin versionnumero on oikein dokumentaatiossa ja muutoslokissa. Tarkista muutenkin, että muutosloki on kunnossa ja kaikki muutokset kuvattu. Commitoi mahdolliset muutokset.
 1. Tee versiotägi ja merge takaisin develop-haaraan:
